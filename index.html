@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Data Entry & Analysis Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Dark Mode">
+                <span class="theme-icon">🌙</span>
+            </button>
+            <h1>📊 Survey Data Entry & Analysis</h1>
+            <p class="subtitle">Enter data, analyze trends, make decisions</p>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" data-tab="entry">Data Entry</button>
+            <button class="tab-btn" data-tab="analysis">Analysis</button>
+            <button class="tab-btn" data-tab="data">View Data</button>
+        </nav>
+
+        <!-- Data Entry Tab -->
+        <div id="entry" class="tab-content active">
+            <div class="card">
+                <h2>Enter Survey Response</h2>
+                <form id="surveyForm">
+                    <div class="form-group">
+                        <label for="respondentName">Respondent Name *</label>
+                        <input type="text" id="respondentName" required placeholder="Enter name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="age">Age *</label>
+                        <input type="number" id="age" required min="1" max="120" placeholder="Enter age">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gender">Gender *</label>
+                        <select id="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                            <option value="Prefer not to say">Prefer not to say</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="education">Education Level *</label>
+                        <select id="education" required>
+                            <option value="">Select education</option>
+                            <option value="High School">High School</option>
+                            <option value="Bachelor's Degree">Bachelor's Degree</option>
+                            <option value="Master's Degree">Master's Degree</option>
+                            <option value="Doctorate">Doctorate</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="satisfaction">Satisfaction Rating (1-10) *</label>
+                        <input type="number" id="satisfaction" required min="1" max="10" placeholder="Rate 1-10">
+                        <div class="range-display" id="satisfactionDisplay">5</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="income">Monthly Income ($) *</label>
+                        <input type="number" id="income" required min="0" placeholder="Enter income">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="city">City *</label>
+                        <input type="text" id="city" required placeholder="Enter city">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="comments">Additional Comments</label>
+                        <textarea id="comments" rows="4" placeholder="Any additional feedback..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Submit Response</button>
+                    <button type="reset" class="btn btn-secondary">Clear Form</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Analysis Tab -->
+        <div id="analysis" class="tab-content">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalResponses">0</div>
+                    <div class="stat-label">Total Responses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgSatisfaction">0</div>
+                    <div class="stat-label">Avg Satisfaction</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgAge">0</div>
+                    <div class="stat-label">Average Age</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avgIncome">$0</div>
+                    <div class="stat-label">Avg Income</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="card">
+                    <h3>Satisfaction Distribution</h3>
+                    <canvas id="satisfactionChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Gender Distribution</h3>
+                    <canvas id="genderChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Education Level</h3>
+                    <canvas id="educationChart"></canvas>
+                </div>
+                <div class="card">
+                    <h3>Age vs Satisfaction</h3>
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="insights-header">
+                    <h3>Key Insights</h3>
+                    <div class="export-buttons">
+                        <button class="btn btn-success" onclick="exportData('csv')">📥 Export CSV</button>
+                        <button class="btn btn-success" onclick="exportData('json')">📥 Export JSON</button>
+                    </div>
+                </div>
+                <div id="insights" class="insights"></div>
+            </div>
+        </div>
+
+        <!-- View Data Tab -->
+        <div id="data" class="tab-content">
+            <div class="card">
+                <div class="data-header">
+                    <h2>Stored Data</h2>
+                    <div class="header-buttons">
+                        <button class="btn btn-success" onclick="exportData('csv')">📥 Export CSV</button>
+                        <button class="btn btn-success" onclick="exportData('json')">📥 Export JSON</button>
+                        <button class="btn btn-danger" id="clearData">Clear All Data</button>
+                    </div>
+                </div>
+                <div class="data-table-container">
+                    <table id="dataTable">
+                        <thead>
+                            <tr>
+                                <th>Name</th>
+                                <th>Age</th>
+                                <th>Gender</th>
+                                <th>Education</th>
+                                <th>Satisfaction</th>
+                                <th>Income</th>
+                                <th>City</th>
+                                <th>Date</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="dataTableBody">
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
