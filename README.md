@@ -9,23 +9,7 @@ A comprehensive web application demonstrating front-end development, data entry,
 
 ## 📸 Screenshots
 
-### Light Mode - Data Entry
-![Data Entry Form](screenshots/data-entry.png)
-*Clean and intuitive form for entering survey data*
-
-### Analysis Dashboard
-![Analysis Dashboard](screenshots/analysis.png)
-*Interactive charts and statistics showing data insights*
-
-### Dark Mode View
-![Dark Mode](screenshots/dark-mode.png)
-*Comfortable dark theme for extended use*
-
-### Data Table
-![Data Table](screenshots/data-table.png)
-*Complete data view with export capabilities*
-
----
+### Available On The Folder
 
 ## 🎯 Project Overview
 
